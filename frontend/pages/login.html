@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Login - Multi-College Smart Fee Payment System</title>
+  <link rel="stylesheet" href="../css/styles.css?v=2" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Admin &amp; Student Portal Login</h1>
+        <p>Manage Colleges, Students, Fee Sessions, Bank Details &amp; E-Receipts</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-light btn-sm" href="../index.html">Back to Fee Payment Website</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="active-session-banner" class="card hidden">
+      <h2 class="card-title">Already Signed In</h2>
+      <p id="active-session-text" class="muted"></p>
+      <div style="margin-top: 0.9rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button id="go-dashboard-btn" class="btn btn-primary" type="button">Open My Dashboard</button>
+        <button id="signout-home-btn" class="btn btn-outline" type="button">Sign Out</button>
+      </div>
+    </div>
+
+    <div id="bootstrap-card" class="card hidden">
+      <div class="alert alert-info">
+        <strong>First-Time Setup:</strong> Create the Super Admin account to add colleges, college bank/UPI details, and College Admins.
+      </div>
+      <h2 class="card-title">Create Initial Super Admin</h2>
+      <form id="bootstrap-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="boot-name">Full Name</label>
+            <input id="boot-name" type="text" required placeholder="Platform Super Admin" />
+          </div>
+          <div class="form-group">
+            <label for="boot-email">Email</label>
+            <input id="boot-email" type="email" required placeholder="superadmin@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="boot-password">Password (min 6 chars)</label>
+            <input id="boot-password" type="password" minlength="6" required />
+          </div>
+        </div>
+        <button class="btn btn-success" type="submit">Create Super Admin &amp; Continue</button>
+      </form>
+    </div>
+
+    <section class="card" style="max-width: 640px; margin: 0 auto;">
+      <div class="tabs">
+        <button class="tab-btn active" type="button" data-tab="login-tab">Sign In</button>
+        <button class="tab-btn" type="button" data-tab="register-tab">Student Registration</button>
+      </div>
+
+      <div id="login-tab" class="tab-panel active">
+        <form id="login-form">
+          <div class="form-group">
+            <label for="login-email">Email Address</label>
+            <input id="login-email" type="email" required placeholder="you@college.edu" />
+          </div>
+          <div class="form-group">
+            <label for="login-password">Password</label>
+            <input id="login-password" type="password" required placeholder="Enter your password" />
+          </div>
+          <button class="btn btn-primary" type="submit" style="width: 100%;">Sign In</button>
+        </form>
+      </div>
+
+      <div id="register-tab" class="tab-panel">
+        <form id="student-register-form">
+          <div class="form-group">
+            <label for="reg-college">Select College</label>
+            <select id="reg-college" required>
+              <option value="">Loading colleges...</option>
+            </select>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="reg-roll">Register / Roll Number</label>
+              <input id="reg-roll" type="text" required placeholder="CS2026001" />
+            </div>
+            <div class="form-group">
+              <label for="reg-name">Full Name</label>
+              <input id="reg-name" type="text" required placeholder="Aarav Sharma" />
+            </div>
+            <div class="form-group">
+              <label for="reg-email">Email (for E-Receipt)</label>
+              <input id="reg-email" type="email" required placeholder="aarav@college.edu" />
+            </div>
+            <div class="form-group">
+              <label for="reg-phone">Phone</label>
+              <input id="reg-phone" type="text" placeholder="9876543210" />
+            </div>
+            <div class="form-group">
+              <label for="reg-dept">Department</label>
+              <input id="reg-dept" type="text" required placeholder="Computer Science" />
+            </div>
+            <div class="form-group">
+              <label for="reg-sem">Semester</label>
+              <input id="reg-sem" type="number" min="1" max="12" value="1" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-year">Fee Session (Academic Year)</label>
+              <input id="reg-year" type="text" value="2026-2027" required />
+            </div>
+            <div class="form-group">
+              <label for="reg-password">Password (min 6 chars)</label>
+              <input id="reg-password" type="password" minlength="6" required />
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit" style="width: 100%;">Register &amp; Open Student Portal</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/api.js?v=2"></script>
+  <script src="../js/login.js?v=2"></script>
+</body>
+</html>

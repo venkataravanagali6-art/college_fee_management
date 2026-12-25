@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Fee Payment &amp; Instant E-Receipt Portal</title>
+  <link rel="stylesheet" href="css/styles.css?v=3" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Smart College Fee Payment Website</h1>
+        <p>Select College &amp; Fee Session, Enter Register Number, Scan QR to Pay &amp; Receive E-Receipt by Mail</p>
+      </div>
+      <div class="topbar-actions">
+        <span id="system-status" class="user-pill">Checking backend...</span>
+        <a class="btn btn-light btn-sm" href="pages/login.html">Admin / Student Login</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Empty State Banner if no colleges registered yet -->
+    <div id="no-colleges-alert" class="card hidden">
+      <div class="alert alert-info">
+        <strong>Setup Required:</strong> No colleges have been added yet. Open <a href="pages/login.html"><strong>Admin / Student Login</strong></a> to create your Super Admin account, register a college with its Bank/UPI details, add students, and assign fees.
+      </div>
+    </div>
+
+    <!-- College Details Showcase -->
+    <section id="college-details-section" class="college-banner">
+      <div class="form-grid" style="align-items: end;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="public-college-select">Select College</label>
+          <select id="public-college-select">
+            <option value="">Loading colleges...</option>
+          </select>
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="public-session-select">Fee Session (Academic Year)</label>
+          <select id="public-session-select">
+            <option value="2026-2027">2026-2027</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="college-info-body" class="hidden">
+        <div style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+          <h2 id="disp-college-name" style="color: #1e3a8a; font-size: 1.3rem;">College Name</h2>
+          <span id="disp-college-code" class="badge badge-info">CODE</span>
+        </div>
+
+        <div class="college-meta-grid">
+          <div><strong>Email:</strong> <span id="disp-college-email">-</span></div>
+          <div><strong>Phone:</strong> <span id="disp-college-phone">-</span></div>
+          <div><strong>Address:</strong> <span id="disp-college-address">-</span></div>
+        </div>
+
+        <div class="bank-box">
+          <strong>Fee Settlement Bank &amp; UPI Details (Money Deposits Directly to College Account):</strong>
+          <div class="college-meta-grid" style="margin-top: 0.45rem;">
+            <div><strong>UPI ID:</strong> <code id="disp-college-upi">Not set</code></div>
+            <div><strong>Bank Name:</strong> <span id="disp-college-bank">-</span></div>
+            <div><strong>Account Name:</strong> <span id="disp-college-acc-name">-</span></div>
+            <div><strong>Account No:</strong> <code id="disp-college-acc-no">-</code></div>
+            <div><strong>IFSC Code:</strong> <code id="disp-college-ifsc">-</code></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 1: Student Register Number Lookup -->
+    <section class="card">
+      <span class="step-pill">STEP 1 &bull; REGISTER NUMBER &amp; FEE SESSION</span>
+      <h2 class="card-title">Enter Student Register Number</h2>
+      <form id="lookup-form" class="form-grid" style="align-items: end;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="lookup-roll">Student Register Number</label>
+          <input id="lookup-roll" type="text" required placeholder="e.g. CS2026001" />
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="lookup-session-display">Selected Fee Session</label>
+          <input id="lookup-session-display" type="text" readonly value="2026-2027" />
+        </div>
+        <div>
+          <button class="btn btn-primary" type="submit" style="width: 100%;">Fetch Fee Details</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Student & Fee Session Results -->
+    <section id="student-result-section" class="card hidden">
+      <div style="display: flex; justify-content: space-between; align-items: start; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
+        <div>
+          <h2 class="card-title" style="margin-bottom: 0.25rem;">
+            Register No: <span id="res-roll" style="color: var(--primary);"></span> &mdash; <span id="res-name"></span>
+          </h2>
+          <p id="res-meta" class="muted"></p>
+        </div>
+        <span class="badge badge-info">Receipt Email: <span id="res-email"></span></span>
+      </div>
+
+      <h3 style="font-size: 1rem; margin-bottom: 0.5rem;">Fee Session Breakdown</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fee Description</th>
+              <th>Category</th>
+              <th>Session</th>
+              <th>Due Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="public-fees-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STEP 2: QR Code Payment & Bank Deposit Section -->
+    <section id="qr-payment-section" class="card hidden">
+      <span class="step-pill">STEP 2 &bull; SCAN QR CODE &amp; PAY</span>
+      <h2 class="card-title">Scan QR Code to Deposit Fee to College Bank Account</h2>
+
+      <div class="qr-payment-grid">
+        <div class="qr-box">
+          <strong id="qr-fee-title" style="font-size: 1.05rem;">Tuition Fee</strong>
+          <div id="qr-amount" style="font-size: 1.5rem; font-weight: 700; color: var(--primary); margin-top: 0.25rem;">₹0.00</div>
+          <img id="qr-image" src="" alt="UPI Fee Payment QR Code" />
+          <div class="muted" style="font-size: 0.82rem;">
+            Scan with GPay, PhonePe, Paytm, or any UPI app<br />
+            Order Ref: <code id="qr-order-id"></code>
+          </div>
+          <div style="margin-top: 0.75rem;">
+            <a id="qr-upi-link" href="#" class="btn btn-outline btn-sm">Open in UPI App</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="bank-box" style="margin-top: 0;">
+            <strong>Direct Bank Deposit Summary</strong>
+            <p style="margin-top: 0.4rem;"><strong>College:</strong> <span id="qr-bank-college"></span></p>
+            <p><strong>UPI ID:</strong> <code id="qr-bank-upi"></code></p>
+            <p><strong>Bank Name:</strong> <span id="qr-bank-name"></span></p>
+            <p><strong>Account Name:</strong> <span id="qr-bank-acc-name"></span></p>
+            <p><strong>Account Number:</strong> <code id="qr-bank-acc-no"></code></p>
+            <p><strong>IFSC:</strong> <code id="qr-bank-ifsc"></code></p>
+          </div>
+
+          <form id="confirm-qr-form" style="margin-top: 1rem;">
+            <div class="form-group">
+              <label for="qr-utr">UPI Reference / UTR Number (after scanning &amp; paying)</label>
+              <input id="qr-utr" type="text" placeholder="Enter 12-digit UTR or leave blank in demo mode" />
+            </div>
+            <div style="display: flex; gap: 0.65rem; flex-wrap: wrap;">
+              <button class="btn btn-success" type="submit">Confirm Payment &amp; Send Receipt to Mail</button>
+              <button id="razorpay-pay-btn" class="btn btn-primary hidden" type="button">Pay via Razorpay Checkout</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- STEP 3: Immediate Receipt Confirmation & Email Status -->
+    <section id="receipt-success-section" class="card hidden">
+      <div id="receipt-success-banner" class="alert alert-ok"></div>
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+        <div>
+          <h2 class="card-title" style="margin-bottom: 0.25rem;">Official Fee E-Receipt Generated</h2>
+          <p id="receipt-summary-text" class="muted"></p>
+        </div>
+        <button id="download-latest-receipt-btn" class="btn btn-primary" type="button">Download PDF E-Receipt</button>
+      </div>
+    </section>
+
+    <!-- Existing E-Receipts for this Register Number -->
+    <section id="student-receipts-section" class="card hidden">
+      <h2 class="card-title">Completed Payments &amp; E-Receipts</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Receipt No</th>
+              <th>Fee Item</th>
+              <th>Amount Paid</th>
+              <th>Transaction ID</th>
+              <th>Mail Status</th>
+              <th>Download</th>
+            </tr>
+          </thead>
+          <tbody id="public-receipts-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js?v=3"></script>
+  <script src="js/app.js?v=3"></script>
+</body>
+</html>

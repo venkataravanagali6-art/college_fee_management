@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>College Admin Dashboard - Multi-College Fee System</title>
+  <link rel="stylesheet" href="../../css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1 id="college-title">College Admin Portal</h1>
+        <p id="college-subtitle">Manage Students, Fee Structures &amp; E-Receipts</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-light btn-sm" href="../../index.html">Public Fee Website</a>
+        <span id="user-badge" class="user-pill">College Admin</span>
+        <button id="logout-btn" class="btn btn-light btn-sm" type="button">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Students</div>
+        <div id="stat-students" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pending Fees</div>
+        <div id="stat-pending-count" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Pending Amount</div>
+        <div id="stat-pending-amt" class="stat-value">₹0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Collected</div>
+        <div id="stat-collected" class="stat-value">₹0.00</div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" type="button" data-tab="students-tab">Students</button>
+      <button class="tab-btn" type="button" data-tab="fees-tab">Assign &amp; Manage Fees</button>
+      <button class="tab-btn" type="button" data-tab="receipts-tab">Payments &amp; E-Receipts</button>
+      <button class="tab-btn" type="button" data-tab="bank-tab">Bank &amp; UPI Settings</button>
+    </div>
+
+    <section id="students-tab" class="tab-panel active">
+      <div class="card">
+        <h2 class="card-title">Add Student (with Portal Login)</h2>
+        <form id="add-student-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="stu-roll">Roll Number</label>
+              <input id="stu-roll" type="text" required placeholder="CS2026001" />
+            </div>
+            <div class="form-group">
+              <label for="stu-name">Full Name</label>
+              <input id="stu-name" type="text" required placeholder="Rohan Verma" />
+            </div>
+            <div class="form-group">
+              <label for="stu-email">Email</label>
+              <input id="stu-email" type="email" required placeholder="rohan@college.edu" />
+            </div>
+            <div class="form-group">
+              <label for="stu-phone">Phone</label>
+              <input id="stu-phone" type="text" placeholder="9876543210" />
+            </div>
+            <div class="form-group">
+              <label for="stu-dept">Department</label>
+              <input id="stu-dept" type="text" required placeholder="Computer Science" />
+            </div>
+            <div class="form-group">
+              <label for="stu-sem">Semester</label>
+              <input id="stu-sem" type="number" min="1" max="12" value="1" required />
+            </div>
+            <div class="form-group">
+              <label for="stu-year">Academic Year</label>
+              <input id="stu-year" type="text" value="2026-2027" required />
+            </div>
+            <div class="form-group">
+              <label for="stu-password">Student Login Password (min 6 chars)</label>
+              <input id="stu-password" type="password" minlength="6" required />
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Add Student</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">College Students</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Roll No</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Department</th>
+                <th>Semester</th>
+                <th>Academic Year</th>
+              </tr>
+            </thead>
+            <tbody id="students-tbody">
+              <tr><td colspan="6" class="muted">Loading students...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="fees-tab" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">Assign Fee to Individual Student</h2>
+          <form id="add-fee-form">
+            <div class="form-group">
+              <label for="fee-student">Student</label>
+              <select id="fee-student" required>
+                <option value="">Select student...</option>
+              </select>
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fee-title">Fee Title</label>
+                <input id="fee-title" type="text" required placeholder="Tuition Fee - Sem 1" />
+              </div>
+              <div class="form-group">
+                <label for="fee-cat">Category</label>
+                <select id="fee-cat" required>
+                  <option value="tuition">Tuition</option>
+                  <option value="hostel">Hostel</option>
+                  <option value="exam">Exam</option>
+                  <option value="library">Library</option>
+                  <option value="transport">Transport</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="fee-amount">Amount (INR)</label>
+                <input id="fee-amount" type="number" step="0.01" min="1" required placeholder="25000" />
+              </div>
+              <div class="form-group">
+                <label for="fee-due">Due Date</label>
+                <input id="fee-due" type="date" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="fee-year">Academic Year</label>
+              <input id="fee-year" type="text" value="2026-2027" required />
+            </div>
+            <button class="btn btn-primary" type="submit">Assign Fee</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">Bulk Assign Fee (Department / Semester / All)</h2>
+          <form id="bulk-fee-form">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="bulk-title">Fee Title</label>
+                <input id="bulk-title" type="text" required placeholder="Semester Exam Fee" />
+              </div>
+              <div class="form-group">
+                <label for="bulk-cat">Category</label>
+                <select id="bulk-cat" required>
+                  <option value="exam">Exam</option>
+                  <option value="tuition">Tuition</option>
+                  <option value="hostel">Hostel</option>
+                  <option value="library">Library</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="bulk-amount">Amount (INR)</label>
+                <input id="bulk-amount" type="number" step="0.01" min="1" required placeholder="2500" />
+              </div>
+              <div class="form-group">
+                <label for="bulk-due">Due Date</label>
+                <input id="bulk-due" type="date" required />
+              </div>
+              <div class="form-group">
+                <label for="bulk-dept">Department (optional)</label>
+                <input id="bulk-dept" type="text" placeholder="Leave blank for all" />
+              </div>
+              <div class="form-group">
+                <label for="bulk-sem">Semester (optional)</label>
+                <input id="bulk-sem" type="number" min="1" max="12" placeholder="All" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="bulk-year">Academic Year</label>
+              <input id="bulk-year" type="text" value="2026-2027" required />
+            </div>
+            <button class="btn btn-success" type="submit">Bulk Assign to Matching Students</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">College Fee Records</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Student</th>
+                <th>Roll No</th>
+                <th>Fee Title</th>
+                <th>Category</th>
+                <th>Amount</th>
+                <th>Due Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="fees-tbody">
+              <tr><td colspan="8" class="muted">Loading fees...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="receipts-tab" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">Payments &amp; Automated E-Receipts</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Receipt No</th>
+                <th>Student</th>
+                <th>Fee</th>
+                <th>Amount</th>
+                <th>Transaction ID</th>
+                <th>Email Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="receipts-tbody">
+              <tr><td colspan="7" class="muted">Loading e-receipts...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="bank-tab" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">College Bank Account &amp; UPI QR Settlement Details</h2>
+        <p class="muted" style="margin-bottom: 1rem;">
+          These details appear on the public fee payment website and QR code so student fee payments deposit directly into your college bank account.
+        </p>
+        <form id="bank-details-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="bank-upi">College UPI ID</label>
+              <input id="bank-upi" type="text" placeholder="collegefees@okaxis" />
+            </div>
+            <div class="form-group">
+              <label for="bank-name">Bank Name</label>
+              <input id="bank-name" type="text" placeholder="State Bank of India" />
+            </div>
+            <div class="form-group">
+              <label for="bank-acc-name">Account Holder Name</label>
+              <input id="bank-acc-name" type="text" placeholder="College Fee Account" />
+            </div>
+            <div class="form-group">
+              <label for="bank-acc-no">Account Number</label>
+              <input id="bank-acc-no" type="text" placeholder="30458912345" />
+            </div>
+            <div class="form-group">
+              <label for="bank-ifsc">IFSC Code</label>
+              <input id="bank-ifsc" type="text" placeholder="SBIN0001234" />
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Save Bank &amp; UPI Details</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../js/api.js"></script>
+  <script src="../../js/college_admin.js"></script>
+</body>
+</html>

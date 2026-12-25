@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Super Admin Dashboard - Multi-College Fee System</title>
+  <link rel="stylesheet" href="../../css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Super Admin Portal</h1>
+        <p>Manage Colleges, College Admins &amp; Platform Revenue</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-light btn-sm" href="../../index.html">Public Fee Website</a>
+        <span id="user-badge" class="user-pill">Super Admin</span>
+        <button id="logout-btn" class="btn btn-light btn-sm" type="button">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Total Colleges</div>
+        <div id="stat-colleges" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Colleges</div>
+        <div id="stat-active-colleges" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">College Admins</div>
+        <div id="stat-admins" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Students</div>
+        <div id="stat-students" class="stat-value">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Revenue</div>
+        <div id="stat-revenue" class="stat-value">₹0.00</div>
+      </div>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" type="button" data-tab="colleges-tab">Colleges</button>
+      <button class="tab-btn" type="button" data-tab="admins-tab">College Admins</button>
+    </div>
+
+    <section id="colleges-tab" class="tab-panel active">
+      <div class="card">
+        <h2 class="card-title">Register New College</h2>
+        <form id="create-college-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="col-name">College Name</label>
+              <input id="col-name" type="text" required placeholder="National Institute of Engineering" />
+            </div>
+            <div class="form-group">
+              <label for="col-code">College Code</label>
+              <input id="col-code" type="text" required placeholder="NIE" />
+            </div>
+            <div class="form-group">
+              <label for="col-email">Official Email</label>
+              <input id="col-email" type="email" required placeholder="accounts@nie.edu" />
+            </div>
+            <div class="form-group">
+              <label for="col-phone">Phone</label>
+              <input id="col-phone" type="text" placeholder="080-12345678" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="col-address">Address</label>
+            <input id="col-address" type="text" placeholder="Campus Road, Bengaluru" />
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="col-upi">College UPI ID (for QR Payments)</label>
+              <input id="col-upi" type="text" placeholder="niefees@okaxis" />
+            </div>
+            <div class="form-group">
+              <label for="col-bank-name">Bank Name</label>
+              <input id="col-bank-name" type="text" placeholder="State Bank of India" />
+            </div>
+            <div class="form-group">
+              <label for="col-acc-name">Account Holder Name</label>
+              <input id="col-acc-name" type="text" placeholder="NIE Fee Collection Account" />
+            </div>
+            <div class="form-group">
+              <label for="col-acc-no">Bank Account Number</label>
+              <input id="col-acc-no" type="text" placeholder="30458912345" />
+            </div>
+            <div class="form-group">
+              <label for="col-ifsc">IFSC Code</label>
+              <input id="col-ifsc" type="text" placeholder="SBIN0001234" />
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Add College</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">Registered Colleges</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Code</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="colleges-tbody">
+              <tr><td colspan="6" class="muted">Loading colleges...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="admins-tab" class="tab-panel">
+      <div class="card">
+        <h2 class="card-title">Create College Admin</h2>
+        <form id="create-admin-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="adm-college">Assign College</label>
+              <select id="adm-college" required>
+                <option value="">Select a college...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="adm-name">Admin Name</label>
+              <input id="adm-name" type="text" required placeholder="Dr. Priya Nair" />
+            </div>
+            <div class="form-group">
+              <label for="adm-email">Admin Email</label>
+              <input id="adm-email" type="email" required placeholder="admin@nie.edu" />
+            </div>
+            <div class="form-group">
+              <label for="adm-password">Password (min 6 chars)</label>
+              <input id="adm-password" type="password" minlength="6" required />
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Create College Admin</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">College Admins</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>College</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="admins-tbody">
+              <tr><td colspan="4" class="muted">Loading college admins...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../js/api.js"></script>
+  <script src="../../js/super_admin.js"></script>
+</body>
+</html>

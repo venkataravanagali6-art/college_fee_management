@@ -1,0 +1,44 @@
+# Core FastAPI backend
+fastapi>=0.103.2,<0.104.0; python_version < "3.8"
+fastapi>=0.110.0; python_version >= "3.8"
+
+uvicorn>=0.22.0,<0.23.0; python_version < "3.8"
+uvicorn[standard]>=0.29.0; python_version >= "3.8"
+
+python-dotenv>=0.21.1,<1.0.0; python_version < "3.8"
+python-dotenv>=1.0.1; python_version >= "3.8"
+
+pydantic>=1.10.13,<2.0.0; python_version < "3.8"
+pydantic>=2.6.0; python_version >= "3.8"
+
+email-validator>=1.3.1,<2.0.0; python_version < "3.8"
+email-validator>=2.1.0; python_version >= "3.8"
+
+python-multipart>=0.0.6,<0.0.9; python_version < "3.8"
+python-multipart>=0.0.9; python_version >= "3.8"
+
+# Database (MySQL + SQLAlchemy)
+sqlalchemy>=2.0.28
+PyMySQL>=1.0.2
+alembic>=1.12.1,<1.13.0; python_version < "3.8"
+alembic>=1.13.1; python_version >= "3.8"
+
+# Security & Authentication
+passlib[bcrypt]>=1.7.4
+bcrypt>=3.2.0,<4.1.0; python_version < "3.8"
+python-jose[cryptography]>=3.3.0
+cryptography<42.0.0; python_version < "3.8"
+
+# Payment Gateway (Razorpay)
+razorpay>=1.4.2
+
+# PDF E-Receipt Generation (ReportLab) & QR Code
+reportlab>=3.6.13,<4.0.0; python_version < "3.8"
+reportlab>=4.1.0; python_version >= "3.8"
+qrcode>=7.4.2
+
+# Testing
+pytest>=7.4.4,<8.0.0; python_version < "3.8"
+pytest>=8.1.1; python_version >= "3.8"
+httpx>=0.24.1,<0.25.0; python_version < "3.8"
+httpx>=0.27.0; python_version >= "3.8"

@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Student Portal - Multi-College Fee System</title>
+  <link rel="stylesheet" href="../../css/styles.css?v=4" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div>
+        <h1 id="college-header">Student Fee Portal</h1>
+        <p id="student-subtitle">Register Number, Fee Selection, Payment Methods &amp; Instant E-Receipt</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-light btn-sm" href="../../index.html">Public Fee Website</a>
+        <span id="user-badge" class="user-pill">Student</span>
+        <button id="logout-btn" class="btn btn-light btn-sm" type="button">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Primary Pay Fee Action -->
+    <section class="pay-hero">
+      <div>
+        <h2>Quick Fee Payment</h2>
+        <p id="hero-student-info">Click <strong>Pay Fee</strong> to choose Exam Fee, College Fee, or Hostel Fee, select your semester, and pay via UPI, QR Code, Credit Card, or Debit Card.</p>
+      </div>
+      <button id="open-pay-fee-btn" class="btn-pay-big" type="button">Pay Fee</button>
+    </section>
+
+    <!-- STEP 1: Select Fee Type & Semester (shown when student clicks Pay Fee) -->
+    <section id="pay-fee-selection-section" class="card hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+        <div>
+          <span class="step-pill">STEP 1 &bull; SELECT FEE TYPE &amp; SEMESTER</span>
+          <h2 class="card-title" style="margin-bottom: 0.25rem;">Choose Fee Details</h2>
+        </div>
+        <button id="close-pay-fee-btn" class="btn btn-outline btn-sm" type="button">Cancel</button>
+      </div>
+
+      <form id="fee-selection-form" style="margin-top: 0.75rem;">
+        <label style="font-weight: 600; font-size: 0.9rem;">Select Fee Type</label>
+        <div class="option-grid" id="fee-type-grid">
+          <button type="button" class="option-card selected" data-fee-type="exam_fee">
+            Exam Fee
+            <small>Semester examination fee</small>
+          </button>
+          <button type="button" class="option-card" data-fee-type="college_fee">
+            College Fee
+            <small>Tuition &amp; academic fee</small>
+          </button>
+          <button type="button" class="option-card" data-fee-type="hostel_fee">
+            Hostel Fee
+            <small>Accommodation &amp; mess fee</small>
+          </button>
+        </div>
+
+        <div class="form-grid" style="align-items: end;">
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="select-semester">Select Semester</label>
+            <select id="select-semester" required>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom: 0;">
+            <label for="select-fee-amount">Amount (INR)</label>
+            <input id="select-fee-amount" type="number" step="0.01" min="1" required placeholder="Auto-filled or enter amount" />
+          </div>
+          <div>
+            <button class="btn btn-primary" type="submit" style="width: 100%;">Submit</button>
+          </div>
+        </div>
+        <p id="fee-match-hint" class="muted" style="margin-top: 0.65rem;"></p>
+      </form>
+    </section>
+
+    <!-- STEP 2: Payment Methods (shown after clicking Submit) -->
+    <section id="payment-methods-section" class="card hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+        <div>
+          <span class="step-pill">STEP 2 &bull; SELECT PAYMENT METHOD</span>
+          <h2 class="card-title" style="margin-bottom: 0.25rem;" id="pm-order-title">Complete Your Payment</h2>
+          <p class="muted" id="pm-order-meta"></p>
+        </div>
+        <div style="text-align: right;">
+          <div class="stat-label">Amount Payable</div>
+          <div id="pm-order-amount" style="font-size: 1.5rem; font-weight: 700; color: var(--primary);">₹0.00</div>
+        </div>
+      </div>
+
+      <div class="option-grid" id="payment-method-grid" style="margin-top: 1rem;">
+        <button type="button" class="option-card selected" data-method="upi">
+          UPI
+          <small>GPay / PhonePe / Paytm ID</small>
+        </button>
+        <button type="button" class="option-card" data-method="qr_code">
+          QR Code
+          <small>Scan &amp; pay with any UPI app</small>
+        </button>
+        <button type="button" class="option-card" data-method="credit_card">
+          Credit Card
+          <small>Visa / Mastercard / RuPay</small>
+        </button>
+        <button type="button" class="option-card" data-method="debit_card">
+          Debit Card
+          <small>ATM / Bank Debit Card</small>
+        </button>
+      </div>
+
+      <!-- Method Panel: UPI -->
+      <div id="method-panel-upi" class="method-panel">
+        <div class="bank-box" style="margin-top: 0; margin-bottom: 0.85rem;">
+          <strong>College UPI ID:</strong> <code id="pm-college-upi">-</code> &nbsp;|&nbsp;
+          <strong>Bank:</strong> <span id="pm-college-bank">-</span> &nbsp;|&nbsp;
+          <strong>IFSC:</strong> <code id="pm-college-ifsc">-</code>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="upi-payer-id">Your UPI ID</label>
+            <input id="upi-payer-id" type="text" placeholder="yourname@okaxis" />
+          </div>
+          <div class="form-group">
+            <label for="upi-utr">UTR / Transaction Reference (optional in demo)</label>
+            <input id="upi-utr" type="text" placeholder="12-digit UTR number" />
+          </div>
+        </div>
+        <a id="pm-upi-intent-link" href="#" class="btn btn-outline btn-sm">Open in UPI App</a>
+      </div>
+
+      <!-- Method Panel: QR Code -->
+      <div id="method-panel-qr_code" class="method-panel hidden">
+        <div class="qr-payment-grid">
+          <div class="qr-box">
+            <strong>Scan QR Code to Pay</strong>
+            <img id="pm-qr-image" src="" alt="UPI Payment QR Code" />
+            <div class="muted" style="font-size: 0.82rem;">Order Ref: <code id="pm-qr-order-id"></code></div>
+          </div>
+          <div>
+            <div class="bank-box" style="margin-top: 0;">
+              <strong>Direct College Bank Deposit Details</strong>
+              <p style="margin-top: 0.4rem;"><strong>UPI ID:</strong> <code id="pm-qr-upi"></code></p>
+              <p><strong>Bank Name:</strong> <span id="pm-qr-bank"></span></p>
+              <p><strong>Account Name:</strong> <span id="pm-qr-acc-name"></span></p>
+              <p><strong>Account Number:</strong> <code id="pm-qr-acc-no"></code></p>
+              <p><strong>IFSC:</strong> <code id="pm-qr-ifsc"></code></p>
+            </div>
+            <div class="form-group" style="margin-top: 0.85rem;">
+              <label for="qr-utr-input">UTR / Reference Number after scanning (optional in demo)</label>
+              <input id="qr-utr-input" type="text" placeholder="Enter UTR number" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Method Panel: Credit Card -->
+      <div id="method-panel-credit_card" class="method-panel hidden">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="cc-name">Cardholder Name</label>
+            <input id="cc-name" type="text" placeholder="Name on credit card" />
+          </div>
+          <div class="form-group">
+            <label for="cc-number">Credit Card Number</label>
+            <input id="cc-number" type="text" maxlength="19" placeholder="XXXX XXXX XXXX XXXX" />
+          </div>
+          <div class="form-group">
+            <label for="cc-expiry">Expiry (MM/YY)</label>
+            <input id="cc-expiry" type="text" maxlength="5" placeholder="08/29" />
+          </div>
+          <div class="form-group">
+            <label for="cc-cvv">CVV</label>
+            <input id="cc-cvv" type="password" maxlength="4" placeholder="***" />
+          </div>
+        </div>
+        <p class="muted">Demo/Sandbox mode: Card details are not stored on the server.</p>
+      </div>
+
+      <!-- Method Panel: Debit Card -->
+      <div id="method-panel-debit_card" class="method-panel hidden">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="dc-name">Cardholder Name</label>
+            <input id="dc-name" type="text" placeholder="Name on debit card" />
+          </div>
+          <div class="form-group">
+            <label for="dc-number">Debit Card Number</label>
+            <input id="dc-number" type="text" maxlength="19" placeholder="XXXX XXXX XXXX XXXX" />
+          </div>
+          <div class="form-group">
+            <label for="dc-expiry">Expiry (MM/YY)</label>
+            <input id="dc-expiry" type="text" maxlength="5" placeholder="08/29" />
+          </div>
+          <div class="form-group">
+            <label for="dc-cvv">CVV</label>
+            <input id="dc-cvv" type="password" maxlength="4" placeholder="***" />
+          </div>
+        </div>
+        <p class="muted">Demo/Sandbox mode: Card details are not stored on the server.</p>
+      </div>
+
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 1.1rem;">
+        <button id="complete-payment-btn" class="btn btn-success" type="button">Confirm &amp; Pay Now</button>
+        <button id="stu-razorpay-btn" class="btn btn-primary hidden" type="button">Pay via Razorpay Checkout</button>
+        <button id="pm-cancel-btn" class="btn btn-outline" type="button">Cancel</button>
+      </div>
+    </section>
+
+    <!-- Summary Banner -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">Pending Due</div>
+        <div id="stat-due" class="stat-value">₹0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Paid</div>
+        <div id="stat-paid" class="stat-value">₹0.00</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">E-Receipts</div>
+        <div id="stat-receipts" class="stat-value">0</div>
+      </div>
+    </section>
+
+    <!-- College & Bank Details Card -->
+    <section class="college-banner">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;">
+        <h2 id="stu-college-name" style="color: #1e3a8a; font-size: 1.15rem;">College Details</h2>
+        <span id="stu-register-badge" class="badge badge-info">Register No: -</span>
+      </div>
+      <div class="college-meta-grid">
+        <div><strong>College Email:</strong> <span id="stu-college-email">-</span></div>
+        <div><strong>Phone:</strong> <span id="stu-college-phone">-</span></div>
+        <div><strong>Address:</strong> <span id="stu-college-address">-</span></div>
+      </div>
+      <div class="bank-box">
+        <strong>College Settlement Account:</strong>
+        <div class="college-meta-grid" style="margin-top: 0.45rem;">
+          <div><strong>UPI ID:</strong> <code id="stu-college-upi">-</code></div>
+          <div><strong>Bank:</strong> <span id="stu-college-bank">-</span></div>
+          <div><strong>Account No:</strong> <code id="stu-college-acc-no">-</code></div>
+          <div><strong>IFSC:</strong> <code id="stu-college-ifsc">-</code></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Assigned Fees Table -->
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.85rem;">
+        <h2 class="card-title" style="margin-bottom: 0;">Assigned Fee History</h2>
+        <div class="form-group" style="margin-bottom: 0; min-width: 210px;">
+          <select id="stu-session-filter">
+            <option value="all">All Fee Sessions</option>
+          </select>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Fee Title</th>
+              <th>Category</th>
+              <th>Fee Session</th>
+              <th>Due Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="student-fees-tbody">
+            <tr><td colspan="7" class="muted">Loading fees...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- E-Receipts Table -->
+    <section class="card">
+      <h2 class="card-title">My Payment E-Receipts</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Receipt Number</th>
+              <th>Fee Item</th>
+              <th>Amount Paid</th>
+              <th>Transaction ID</th>
+              <th>Email Delivery</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="student-receipts-tbody">
+            <tr><td colspan="6" class="muted">Loading receipts...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../../js/api.js?v=4"></script>
+  <script src="../../js/student.js?v=4"></script>
+</body>
+</html>
