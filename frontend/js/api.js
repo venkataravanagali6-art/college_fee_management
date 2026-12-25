@@ -31,6 +31,13 @@ function clearSession() {
   localStorage.removeItem(USER_KEY);
 }
 
+function getLoginPath(role) {
+  if (role === "super_admin" || role === "college_admin") {
+    return "/pages/admin/login.html";
+  }
+  return "/pages/login.html";
+}
+
 function getDashboardPath(role) {
   if (role === "super_admin") return "/pages/super_admin/dashboard.html";
   if (role === "college_admin") return "/pages/college_admin/dashboard.html";
@@ -41,7 +48,7 @@ function requireAuth(expectedRole) {
   const token = getToken();
   const user = getUser();
   if (!token || !user) {
-    window.location.href = "/pages/login.html";
+    window.location.href = getLoginPath(expectedRole);
     return null;
   }
   if (expectedRole && user.role !== expectedRole) {
@@ -98,8 +105,10 @@ async function apiRequest(path, options = {}) {
   });
 
   if (response.status === 401 && !options.skipAuthRedirect) {
+    const user = getUser();
+    const redirectPath = getLoginPath(user ? user.role : null);
     clearSession();
-    window.location.href = "/pages/login.html";
+    window.location.href = redirectPath;
     throw new Error("Session expired. Please sign in again.");
   }
 
@@ -140,8 +149,10 @@ function wireLogoutButton() {
   const btn = document.getElementById("logout-btn");
   if (btn) {
     btn.addEventListener("click", () => {
+      const user = getUser();
+      const redirectPath = getLoginPath(user ? user.role : null);
       clearSession();
-      window.location.href = "/index.html";
+      window.location.href = redirectPath;
     });
   }
 }

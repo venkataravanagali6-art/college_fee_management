@@ -1,16 +1,9 @@
-async function loadSetupStatus() {
+async function loadCollegesForRegistration() {
   try {
     const data = await apiRequest("/auth/setup-status", { skipAuthRedirect: true });
-    const bootstrapCard = document.getElementById("bootstrap-card");
-    if (!data.has_super_admin) {
-      bootstrapCard.classList.remove("hidden");
-    } else {
-      bootstrapCard.classList.add("hidden");
-    }
-
     const select = document.getElementById("reg-college");
-    if (data.colleges.length === 0) {
-      select.innerHTML = '<option value="">No active colleges yet (ask Super Admin to add one)</option>';
+    if (!data.colleges || data.colleges.length === 0) {
+      select.innerHTML = '<option value="">No active colleges yet (ask Admin to add one)</option>';
     } else {
       select.innerHTML =
         '<option value="">-- Choose your college --</option>' +
@@ -46,26 +39,7 @@ function checkExistingSession() {
 document.addEventListener("DOMContentLoaded", () => {
   wireTabs();
   checkExistingSession();
-  loadSetupStatus();
-
-  document.getElementById("bootstrap-form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    try {
-      const data = await apiRequest("/auth/bootstrap-super-admin", {
-        method: "POST",
-        skipAuthRedirect: true,
-        body: JSON.stringify({
-          full_name: document.getElementById("boot-name").value.trim(),
-          email: document.getElementById("boot-email").value.trim(),
-          password: document.getElementById("boot-password").value,
-        }),
-      });
-      saveSession(data.access_token, data.user);
-      window.location.href = getDashboardPath(data.user.role);
-    } catch (err) {
-      showToast(err.message, "error");
-    }
-  });
+  loadCollegesForRegistration();
 
   document.getElementById("login-form").addEventListener("submit", async (e) => {
     e.preventDefault();
@@ -78,6 +52,12 @@ document.addEventListener("DOMContentLoaded", () => {
           password: document.getElementById("login-password").value,
         }),
       });
+
+      if (data.user.role !== "student") {
+        showToast("Admin accounts must sign in through the Admin Portal.", "error");
+        return;
+      }
+
       saveSession(data.access_token, data.user);
       window.location.href = getDashboardPath(data.user.role);
     } catch (err) {

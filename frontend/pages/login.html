@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Portal Login - Multi-College Smart Fee Payment System</title>
-  <link rel="stylesheet" href="../css/styles.css?v=2" />
+  <title>Student Portal Login - Multi-College Smart Fee Payment System</title>
+  <link rel="stylesheet" href="../css/styles.css?v=5" />
 </head>
 <body>
   <header class="topbar">
     <div class="container topbar-inner">
       <div>
-        <h1>Admin &amp; Student Portal Login</h1>
-        <p>Manage Colleges, Students, Fee Sessions, Bank Details &amp; E-Receipts</p>
+        <h1>Student Portal</h1>
+        <p>Sign In or Register to Pay Fees &amp; Download Official E-Receipts</p>
       </div>
       <div class="topbar-actions">
-        <a class="btn btn-light btn-sm" href="../index.html">Back to Fee Payment Website</a>
+        <a class="btn btn-light btn-sm" href="../index.html">Public Fee Website</a>
+        <a class="btn btn-light btn-sm" href="admin/login.html">Admin Portal</a>
       </div>
     </div>
   </header>
@@ -29,48 +30,28 @@
       </div>
     </div>
 
-    <div id="bootstrap-card" class="card hidden">
-      <div class="alert alert-info">
-        <strong>First-Time Setup:</strong> Create the Super Admin account to add colleges, college bank/UPI details, and College Admins.
-      </div>
-      <h2 class="card-title">Create Initial Super Admin</h2>
-      <form id="bootstrap-form">
-        <div class="form-grid">
-          <div class="form-group">
-            <label for="boot-name">Full Name</label>
-            <input id="boot-name" type="text" required placeholder="Platform Super Admin" />
-          </div>
-          <div class="form-group">
-            <label for="boot-email">Email</label>
-            <input id="boot-email" type="email" required placeholder="superadmin@example.com" />
-          </div>
-          <div class="form-group">
-            <label for="boot-password">Password (min 6 chars)</label>
-            <input id="boot-password" type="password" minlength="6" required />
-          </div>
-        </div>
-        <button class="btn btn-success" type="submit">Create Super Admin &amp; Continue</button>
-      </form>
-    </div>
-
     <section class="card" style="max-width: 640px; margin: 0 auto;">
+      <span class="step-pill">STUDENT ACCESS</span>
       <div class="tabs">
-        <button class="tab-btn active" type="button" data-tab="login-tab">Sign In</button>
-        <button class="tab-btn" type="button" data-tab="register-tab">Student Registration</button>
+        <button class="tab-btn active" type="button" data-tab="login-tab">Student Sign In</button>
+        <button class="tab-btn" type="button" data-tab="register-tab">New Student Registration</button>
       </div>
 
       <div id="login-tab" class="tab-panel active">
         <form id="login-form">
           <div class="form-group">
-            <label for="login-email">Email Address</label>
-            <input id="login-email" type="email" required placeholder="you@college.edu" />
+            <label for="login-email">Student Email Address</label>
+            <input id="login-email" type="email" required placeholder="student@college.edu" />
           </div>
           <div class="form-group">
             <label for="login-password">Password</label>
             <input id="login-password" type="password" required placeholder="Enter your password" />
           </div>
-          <button class="btn btn-primary" type="submit" style="width: 100%;">Sign In</button>
+          <button class="btn btn-primary" type="submit" style="width: 100%;">Sign In to Student Portal</button>
         </form>
+        <p class="muted" style="margin-top: 1rem; text-align: center;">
+          College Admin or Super Admin? <a href="admin/login.html">Go to Admin Portal</a>
+        </p>
       </div>
 
       <div id="register-tab" class="tab-panel">
@@ -121,7 +102,7 @@
     </section>
   </main>
 
-  <script src="../js/api.js?v=2"></script>
-  <script src="../js/login.js?v=2"></script>
+  <script src="../js/api.js?v=5"></script>
+  <script src="../js/login.js?v=5"></script>
 </body>
 </html>

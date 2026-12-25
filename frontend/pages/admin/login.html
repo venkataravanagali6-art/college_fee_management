@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Portal - Multi-College Smart Fee Payment System</title>
+  <link rel="stylesheet" href="../../css/styles.css?v=5" />
+</head>
+<body>
+  <header class="topbar" style="background: linear-gradient(135deg, #0f172a, #1e293b);">
+    <div class="container topbar-inner">
+      <div>
+        <h1>Admin Portal</h1>
+        <p>Super Admin &amp; College Admin Management Console</p>
+      </div>
+      <div class="topbar-actions">
+        <a class="btn btn-light btn-sm" href="../../index.html">Public Fee Website</a>
+        <a class="btn btn-light btn-sm" href="../login.html">Student Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="active-session-banner" class="card hidden">
+      <h2 class="card-title">Admin Session Active</h2>
+      <p id="active-session-text" class="muted"></p>
+      <div style="margin-top: 0.9rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button id="go-dashboard-btn" class="btn btn-primary" type="button">Open Admin Dashboard</button>
+        <button id="signout-admin-btn" class="btn btn-outline" type="button">Sign Out</button>
+      </div>
+    </div>
+
+    <div id="bootstrap-card" class="card hidden">
+      <div class="alert alert-info">
+        <strong>First-Time Admin Setup:</strong> No Super Admin exists yet. Create your Super Admin account to register colleges, bank/UPI details, and College Admins.
+      </div>
+      <h2 class="card-title">Create Initial Super Admin</h2>
+      <form id="bootstrap-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="boot-name">Full Name</label>
+            <input id="boot-name" type="text" required placeholder="Platform Super Admin" />
+          </div>
+          <div class="form-group">
+            <label for="boot-email">Admin Email</label>
+            <input id="boot-email" type="email" required placeholder="superadmin@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="boot-password">Password (min 6 chars)</label>
+            <input id="boot-password" type="password" minlength="6" required />
+          </div>
+        </div>
+        <button class="btn btn-success" type="submit">Create Super Admin &amp; Open Console</button>
+      </form>
+    </div>
+
+    <section class="card" style="max-width: 520px; margin: 0 auto;">
+      <span class="step-pill" style="background: #0f172a;">SUPER ADMIN &bull; COLLEGE ADMIN</span>
+      <h2 class="card-title">Admin Sign In</h2>
+      <p class="muted" style="margin-bottom: 1rem;">
+        Sign in with your <strong>Super Admin</strong> or <strong>College Admin</strong> credentials to manage colleges, students, fees, bank details, and e-receipts.
+      </p>
+      <form id="admin-login-form">
+        <div class="form-group">
+          <label for="admin-email">Admin Email Address</label>
+          <input id="admin-email" type="email" required placeholder="admin@college.edu" />
+        </div>
+        <div class="form-group">
+          <label for="admin-password">Password</label>
+          <input id="admin-password" type="password" required placeholder="Enter admin password" />
+        </div>
+        <button class="btn btn-primary" type="submit" style="width: 100%; background: #0f172a;">Sign In to Admin Portal</button>
+      </form>
+      <p class="muted" style="margin-top: 1rem; text-align: center;">
+        Are you a student? <a href="../login.html">Go to Student Portal</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="../../js/api.js?v=5"></script>
+  <script src="../../js/admin_login.js?v=5"></script>
+</body>
+</html>

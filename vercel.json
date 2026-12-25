@@ -39,6 +39,10 @@
       "dest": "/frontend/index.html"
     },
     {
+      "src": "^/admin/?$",
+      "dest": "/frontend/pages/admin/login.html"
+    },
+    {
       "src": "/(.*)",
       "dest": "/frontend/$1"
     }
