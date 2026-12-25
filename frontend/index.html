@@ -22,6 +22,24 @@
   </header>
 
   <main class="container">
+    <!-- Separate Portal Selection Buttons -->
+    <section class="grid-2" style="margin-bottom: 1.25rem;">
+      <div class="card" style="margin-bottom: 0; border-top: 4px solid #1d4ed8; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;">
+        <div>
+          <h2 class="card-title" style="color: #1d4ed8; margin-bottom: 0.35rem;">Student Portal</h2>
+          <p class="muted">Sign in or register as a student, click Pay Fee, choose Exam/College/Hostel Fee &amp; Semester, pay via UPI/QR/Card, and download PDF e-receipts.</p>
+        </div>
+        <a class="btn btn-primary" href="pages/login.html" style="width: 100%; font-size: 1rem; padding: 0.75rem 1rem;">Open Student Portal</a>
+      </div>
+      <div class="card" style="margin-bottom: 0; border-top: 4px solid #0f172a; display: flex; flex-direction: column; justify-content: space-between; gap: 0.75rem;">
+        <div>
+          <h2 class="card-title" style="color: #0f172a; margin-bottom: 0.35rem;">Admin Portal</h2>
+          <p class="muted">Separate console for Super Admin and College Admin to manage colleges, bank/UPI details, students, fee sessions, and payment receipts.</p>
+        </div>
+        <a class="btn" href="pages/admin/login.html" style="width: 100%; font-size: 1rem; padding: 0.75rem 1rem; background: #0f172a; color: #ffffff;">Open Admin Portal</a>
+      </div>
+    </section>
+
     <!-- Empty State Banner if no colleges registered yet -->
     <div id="no-colleges-alert" class="card hidden">
       <div class="alert alert-info">
